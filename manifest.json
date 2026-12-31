@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Softbell",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A calm bell and a quiet voice that tells you the time, as often as you choose.",
   "minimum_chrome_version": "116",
   "permissions": ["alarms", "storage", "offscreen", "tts"],
