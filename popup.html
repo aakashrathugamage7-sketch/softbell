@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Softbell</title>
+<link rel="stylesheet" href="popup.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header>
+  <span class="orb small" aria-hidden="true"></span>
+  <h1>Softbell</h1>
+  <button class="round" id="theme" aria-label="Switch between light and dark">
+    <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/></svg>
+  </button>
+</header>
+
+<nav role="tablist" aria-label="Sections">
+  <button role="tab" id="tab-bell" aria-controls="view-bell" aria-selected="true">Bell</button>
+  <button role="tab" id="tab-sound" aria-controls="view-sound" aria-selected="false" tabindex="-1">Sound</button>
+</nav>
+
+<main id="view-bell" role="tabpanel" aria-labelledby="tab-bell">
+  <section class="glass hero">
+    <span class="orb" aria-hidden="true"></span>
+    <p class="say" aria-live="polite"><span id="lead"></span> <strong id="words"></strong></p>
+    <p class="meta" id="meta"></p>
+    <label class="power">
+      <span id="power-label">Off</span>
+      <input type="checkbox" role="switch" id="on" aria-label="Bell">
+    </label>
+  </section>
+
+  <section class="picture">
+    <svg class="paint" viewBox="0 0 320 150" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <filter color-interpolation-filters="sRGB" id="soft" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="9 5"/></filter>
+        <filter color-interpolation-filters="sRGB" id="streak" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="16 1.500"/></filter>
+      </defs>
+      <rect width="320" height="150" fill="var(--p1)"/>
+      <g filter="url(#soft)">
+        <ellipse cx="60" cy="10" rx="120" ry="36" fill="var(--p2)"/>
+        <ellipse cx="290" cy="24" rx="90" ry="34" fill="var(--p3)"/>
+        <path d="M-20 60Q50 14 120 44T240 30T350 50V160H-20z" fill="var(--p4)"/>
+        <path d="M-20 84Q70 50 160 74T350 68V160H-20z" fill="var(--p5)"/>
+      </g>
+      <g filter="url(#streak)" opacity=".7">
+        <path d="M20 40h120v3H20zM150 24h130v3H150zM190 56h120v3H190z" fill="var(--p6)"/>
+        <path d="M90 32h90v3H90zM230 44h80v3h-80z" fill="var(--p2)"/>
+      </g>
+    </svg>
+    <div class="gap">
+      <label for="interval">Every</label>
+      <input id="interval" type="number" inputmode="numeric" min="1" max="240" step="1">
+      <span>min</span>
+      <button class="round" id="less" aria-label="Shorter gap"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+      <button class="round" id="more" aria-label="Longer gap"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Common gaps in minutes">
+      <button data-gap="10">10</button><button data-gap="15">15</button><button data-gap="25">25</button><button data-gap="30">30</button><button data-gap="60">60</button>
+    </div>
+  </section>
+
+  <button class="play" data-ring>
+    <span class="thumb" aria-hidden="true"></span>
+    <span><b>Hear it now</b><small id="now-words"></small></span>
+    <i class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="fill" d="M8 5.500v13l10.500-6.500z"/></svg></i>
+  </button>
+</main>
+
+<main id="view-sound" role="tabpanel" aria-labelledby="tab-sound" hidden>
+  <section class="glass list">
+    <div class="row"><label for="bellVolume">Bell volume</label><output id="bellVolume-out"></output></div>
+    <input type="range" id="bellVolume" min="0" max="1" step="0.05">
+    <hr>
+    <div class="row"><label for="voiceOn">Say the time</label><input type="checkbox" role="switch" id="voiceOn"></div>
+    <div id="voice-options">
+      <div class="row"><label for="voiceVolume">Voice volume</label><output id="voiceVolume-out"></output></div>
+      <input type="range" id="voiceVolume" min="0" max="1" step="0.05">
+      <div class="row"><label for="voiceName">Voice</label>
+        <select id="voiceName"><option value="">Default</option></select></div>
+    </div>
+    <hr>
+    <div class="row"><label for="onClock">Ring on the clock</label><input type="checkbox" role="switch" id="onClock"></div>
+    <p class="note" id="clock-note"></p>
+  </section>
+
+  <button class="play" data-ring>
+    <span class="thumb" aria-hidden="true"></span>
+    <span><b>Try this sound</b><small>Bell, then the time</small></span>
+    <i class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="fill" d="M8 5.500v13l10.500-6.500z"/></svg></i>
+  </button>
+</main>
+<script type="module" src="popup.js"></script>
+</body>
+</html>
